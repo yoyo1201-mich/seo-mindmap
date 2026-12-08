@@ -20,7 +20,7 @@ button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border:1px sol
 button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 .markmap{flex:1;position:relative}
 .markmap>svg{position:absolute;inset:0;width:100%;height:100%}
-.markmap{--markmap-text-color:var(--ink);--markmap-code-bg:var(--btn)}
+#mm svg{--markmap-text-color:var(--ink);--markmap-circle-open-bg:var(--bg);--markmap-code-bg:var(--btn);--markmap-code-color:var(--ink);--markmap-font:500 16px/22px "Noto Sans TC",system-ui,sans-serif;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@ button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 <button id="all" type="button">全部展開</button>
 <button id="top" type="button">只看主題</button>
 <button id="fit" type="button">置中</button>
-<p>點節點可收合或展開；拖曳移動，滾輪或雙指縮放。內容來源：SEO 報告＋官網現況（2026/12/08 檢查）＋已定的內容規則。</p>
+<p>點節點可收合或展開；拖曳移動，滾輪或雙指縮放。全部展開後請往下拖曳瀏覽。內容來源：SEO 報告＋官網現況（2026/12/08 檢查）＋已定的內容規則。</p>
 </header>
 <div class="markmap" id="mm"><script type="text/template">---
 title: 讓 MICH 被搜尋到
@@ -187,8 +187,12 @@ markmap:
   }catch(e){el.textContent='心智圖載入失敗，請重新整理頁面。'}
   const setLevel=(lv)=>{if(!mm)return;
     const walk=(n,d)=>{n.payload={...(n.payload||{}),fold:d>=lv?1:0};(n.children||[]).forEach(c=>walk(c,d+1))};
-    walk(mm.state.data,0);mm.renderData().then(()=>mm.fit())};
-  document.getElementById('all').addEventListener('click',()=>setLevel(99));
+    walk(mm.state.data,0);return mm.renderData().then(()=>mm.fit())};
+  // 全部展開時，若整張縮到看不清楚，改用可閱讀的大小，從左上角開始，拖曳往下看
+  const readable=async()=>{const svg=mm.svg.node();const k0=d3.zoomTransform(svg).k;if(k0>=0.8)return;
+    const bb=mm.g.node().getBBox(),k=0.9;
+    await mm.svg.transition().duration(300).call(mm.zoom.transform,d3.zoomIdentity.translate(24-bb.x*k,48-bb.y*k).scale(k)).end().catch(()=>{})};
+  document.getElementById('all').addEventListener('click',()=>{const p=setLevel(99);p&&p.then(readable)});
   document.getElementById('top').addEventListener('click',()=>setLevel(1));
   document.getElementById('fit').addEventListener('click',()=>{mm&&mm.fit()});
 }

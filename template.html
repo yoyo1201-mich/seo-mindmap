@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>讓 MICH 被搜尋到</title>
+<meta name="claude:search" content="A mind map for planning how a B2B AI company becomes findable in search. Branches cover brand-name ranking, technical SEO, keywords by buyer stage, content, off-site links, AI search, tracking and content rules. Click nodes to fold or unfold them; drag and zoom to move around.">
+<style>
+/* VOICE: calm working planner. IDEA: a planning wall map. PICTURE: the mind map itself, full screen.
+   COLOUR: white / near-black ground, ink text. TYPE: Noto Sans TC. LAYOUT: slim bar on top, map fills the rest. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#14171c,#e9ebee);--line:light-dark(#e3e5e8,#2a2e34);--btn:light-dark(#f3f4f6,#1d2126)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC",system-ui,sans-serif;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px max(3vw,14px);border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0;flex:1 1 auto}
+header p{margin:0;font-size:13px;opacity:.7;flex:1 1 100%}
+button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:8px;cursor:pointer}
+button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.markmap{flex:1;position:relative}
+.markmap>svg{position:absolute;inset:0;width:100%;height:100%}
+.markmap{--markmap-text-color:var(--ink);--markmap-code-bg:var(--btn)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+<h1>讓 MICH 被搜尋到</h1>
+<button id="all" type="button">全部展開</button>
+<button id="top" type="button">只看主題</button>
+<button id="fit" type="button">置中</button>
+<p>點節點可收合或展開；拖曳移動，滾輪或雙指縮放。內容來源：SEO 報告＋官網現況（2026/12/08 檢查）＋已定的內容規則。</p>
+</header>
+<div class="markmap" id="mm"><script type="text/template">%%MD%%</script></div>
+<script>window.markmap={autoLoader:{manual:true}};</script>
+<script src="https://cdn.jsdelivr.net/npm/markmap-autoloader@0.18.12"></script>
+<script>
+{
+  const el=document.getElementById('mm');
+  const content=el.querySelector('script').textContent.trim();
+  let mm=null;
+  window.markmap.autoLoader.ready.then(()=>{
+    const {Transformer,Markmap,deriveOptions}=window.markmap;
+    const {root,frontmatter}=new Transformer().transform(content);
+    el.innerHTML='<svg></svg>';
+    mm=Markmap.create(el.firstChild,deriveOptions(frontmatter&&frontmatter.markmap),root);
+  }).catch(()=>{el.textContent='心智圖載入失敗，請重新整理頁面。'});
+  const setLevel=(lv)=>{if(!mm)return;
+    const walk=(n,d)=>{n.payload={...(n.payload||{}),fold:d>=lv?1:0};(n.children||[]).forEach(c=>walk(c,d+1))};
+    walk(mm.state.data,0);mm.renderData().then(()=>mm.fit())};
+  document.getElementById('all').addEventListener('click',()=>setLevel(99));
+  document.getElementById('top').addEventListener('click',()=>setLevel(1));
+  document.getElementById('fit').addEventListener('click',()=>{mm&&mm.fit()});
+}
+</script>
+</body>
+</html>

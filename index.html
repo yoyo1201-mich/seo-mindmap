@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>讓 MICH 被搜尋到</title>
+<meta name="claude:search" content="A mind map for planning how a B2B AI company becomes findable in search. Branches cover brand-name ranking, technical SEO, keywords by buyer stage, content, off-site links, AI search, tracking and content rules. Click nodes to fold or unfold them; drag and zoom to move around.">
+<style>
+/* VOICE: calm working planner. IDEA: a planning wall map. PICTURE: the mind map itself, full screen.
+   COLOUR: white / near-black ground, ink text. TYPE: Noto Sans TC. LAYOUT: slim bar on top, map fills the rest. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#14171c,#e9ebee);--line:light-dark(#e3e5e8,#2a2e34);--btn:light-dark(#f3f4f6,#1d2126)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC",system-ui,sans-serif;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px max(3vw,14px);border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0;flex:1 1 auto}
+header p{margin:0;font-size:13px;opacity:.7;flex:1 1 100%}
+button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:8px;cursor:pointer}
+button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.markmap{flex:1;position:relative}
+.markmap>svg{position:absolute;inset:0;width:100%;height:100%}
+.markmap{--markmap-text-color:var(--ink);--markmap-code-bg:var(--btn)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+<h1>讓 MICH 被搜尋到</h1>
+<button id="all" type="button">全部展開</button>
+<button id="top" type="button">只看主題</button>
+<button id="fit" type="button">置中</button>
+<p>點節點可收合或展開；拖曳移動，滾輪或雙指縮放。內容來源：SEO 報告＋官網現況（2026/12/08 檢查）＋已定的內容規則。</p>
+</header>
+<div class="markmap" id="mm"><script type="text/template">---
+title: 讓 MICH 被搜尋到
+markmap:
+  colorFreezeLevel: 2
+  initialExpandLevel: 2
+  maxWidth: 320
+---
+
+# 讓 MICH 被搜尋到
+
+## 1. 搜公司名排第一（最優先）
+### 先決定：官網代表哪個公司名
+- 微智匯運算股份有限公司（台灣公司）
+- 微智匯運算控股／Micro Intelligence Computing Holdings Inc.（官網目前用這個）
+- 決定後，全站、LinkedIn、徵才平台寫法統一
+### 頁面標題與描述
+- 繁中首頁標題加「微智匯運算」，例：MICH 微智匯運算｜地端企業 AI 與主權數據中台
+- 關於我們標題加中英文全名
+- 英文首頁 /en 標題加 Micro Intelligence Computing
+- 頁面描述只寫三個重點產業：製造（半導體、電子）、生技製藥、政府公部門
+### 首頁畫面與頁尾
+- 首屏文案自然帶入一次中文全名
+- 頁尾放公司全名、地址、LinkedIn
+- 頁尾補「部落格」「媒體報導」連結
+### 結構化資料（已有，只要補）
+- 既有 Organization 資料補別名：微智匯運算、微智匯、Micro Intelligence Computing
+- 不要再加第二段，避免兩份資料互相矛盾
+- LinkedIn 連結維持 linkedin.com/company/mich-ai
+### 外部資料一致
+- LinkedIn、Yourator、Cake、104、FINDIT 的公司名與官網網址統一
+- 德好將官網（zeonic.com.tw）加連結回 MICH 官網
+- Google 商家檔案（先確認辦公室地址符合資格）
+### 上線後
+- Search Console 對首頁、關於我們「要求建立索引」
+- 用無痕視窗搜「微智匯運算」「微智匯」「Micro Intelligence Computing」確認排名
+
+## 2. 網站技術基礎
+### 已經做好的
+- 中英文頁語言互指（hreflang）
+- 首頁與 LowsiteOS 頁的常見問題結構化資料
+- sitemap.xml 可讀取
+### 待修
+- 首頁區塊編號錯亂（04 導入流程排在 01 前面）
+- 語言互指補 x-default
+- 確認 sitemap 已提交到 Search Console
+- 檢查手機版速度與載入表現（Core Web Vitals）
+
+## 3. 關鍵字：依買家階段
+### 認知期：知道有問題
+- 企業用 ChatGPT 資安風險
+- 防止營業秘密外流 AI
+- 封閉網路 LLM、不聯網可以跑 AI 嗎
+- 放在：部落格文章、常見問題
+### 評估期：比較方案
+- 雲端 AI vs 地端 AI 成本
+- 自建 AI 機房 預算
+- API 呼叫 vs 自架 LLM
+- 企業知識庫 RAG 準確率
+- 放在：比較表、立即試算、技術解析
+### 決策期：找廠商
+- 企業地端 AI 解決方案
+- 私有化 LLM 部署 廠商
+- 台灣主權 AI 廠商
+- 放在：產品頁、預約 Demo 頁
+### 品牌與口碑
+- 微智匯運算 評價
+- LowsiteOS 功能
+- 微智匯 地端 AI
+- 放在：案例頁、媒體報導頁
+### 產業詞（三個重點產業）
+- 製造：半導體 AI 良率分析、晶圓廠 地端 AI、MES 整合 AI、AI 智慧排程
+- 生技製藥：生技製藥 AI 研發平台、藥廠 臨床數據 地端運算
+- 政府公部門：機關 地端 AI、敏感數據 不出機關
+### 借勢詞
+- NVIDIA AI Enterprise 導入、NVIDIA NIM 企業部署
+- NeMo Retriever、BioNeMo、Omniverse 數位孿生
+### 英文
+- On-premise enterprise AI platform
+- Air-gapped LLM deployment
+- Sovereign AI infrastructure
+### 原則
+- 一個主題對應一個頁面，不要全部塞首頁
+- 放在標題、大標、前 100 字、網址、圖片替代文字
+- 保留中英混寫：企業 RAG 導入、地端 LLM 部署
+- 不搶單字「MICH」，鎖定 MICH AI、微智匯、LowsiteOS
+
+## 4. 內容資產
+### 案例頁
+- 3 個匿名案例各寫成獨立頁（800–1,200 字）
+- 保留客戶輪廓、系統環境、導入前後對比
+- 不具名客戶
+### 部落格
+- 把 LowsiteOS 長頁的主題拆成獨立文章（雲端 vs 地端、MES 整合）
+- 每篇對應一個認知期或評估期關鍵字
+### 可下載資料（留名單）
+- 地端 vs 雲端三年成本白皮書
+- AI 落地資安檢核表
+### 影片
+- YouTube 產品示範影片
+- 每支重要影片在官網有自己的觀看頁
+
+## 5. 站外曝光與連結
+### 媒體報導
+- 新聞稿請媒體在公司名加官網連結
+- 首頁放媒體 Logo 牆（灰階、單排、點了進站內頁）
+- 經濟日報 NTT DATA／NetSuite 報導放關於我們的國際佈局
+### 社群
+- LinkedIn 每週固定發文，文章連回官網
+### 展會與合作夥伴
+- SEMICON Taiwan、Automation Taipei、台灣 AI 艦隊的參展名錄連回官網
+- 合作夥伴目錄（若有夥伴身分）
+
+## 6. AI 搜尋（ChatGPT、Perplexity、Google AI 摘要）
+- 每頁開頭一句話講清楚「MICH 是什麼、做什麼」
+- 常見問題用問答格式，答案可以單獨被引用
+- 數字附上來源
+- 各平台的公司名稱、介紹一致
+
+## 7. 追蹤成效
+### Search Console
+- 品牌詞的排名、曝光、點擊
+- 哪些頁面被索引
+### GA4
+- 轉換：預約 Demo、立即試算
+- 串接 Search Console
+### 情報監測
+- 關鍵字：微智匯運算、微智匯、LowsiteOS、Micro Intelligence Computing
+- 排除：Michigan、密西根、helmet、頭盔、TC2000
+
+## 8. 不能寫的（已定規則）
+- 不寫產品價格
+- 不寫任何認證（ISO、FDA、HIPAA）
+- 不公開台達貨櫃合作
+- 不具名客戶案例
+- 不寫金融產業
+- 用「數據」，不用「資料」
+- 產品名稱照簡報：DataOS、Agent Store、KM Master
+</script></div>
+<script>window.markmap={autoLoader:{manual:true}};</script>
+<script src="https://cdn.jsdelivr.net/npm/markmap-autoloader@0.18.12"></script>
+<script>
+{
+  const el=document.getElementById('mm');
+  const content=el.querySelector('script').textContent.trim();
+  let mm=null;
+  window.markmap.autoLoader.ready.then(()=>{
+    const {Transformer,Markmap,deriveOptions}=window.markmap;
+    const {root,frontmatter}=new Transformer().transform(content);
+    el.innerHTML='<svg></svg>';
+    mm=Markmap.create(el.firstChild,deriveOptions(frontmatter&&frontmatter.markmap),root);
+  }).catch(()=>{el.textContent='心智圖載入失敗，請重新整理頁面。'});
+  const setLevel=(lv)=>{if(!mm)return;
+    const walk=(n,d)=>{n.payload={...(n.payload||{}),fold:d>=lv?1:0};(n.children||[]).forEach(c=>walk(c,d+1))};
+    walk(mm.state.data,0);mm.renderData().then(()=>mm.fit())};
+  document.getElementById('all').addEventListener('click',()=>setLevel(99));
+  document.getElementById('top').addEventListener('click',()=>setLevel(1));
+  document.getElementById('fit').addEventListener('click',()=>{mm&&mm.fit()});
+}
+</script>
+</body>
+</html>

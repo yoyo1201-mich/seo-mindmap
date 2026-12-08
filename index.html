@@ -171,19 +171,20 @@ markmap:
 - 用「數據」，不用「資料」
 - 產品名稱照簡報：DataOS、Agent Store、KM Master
 </script></div>
-<script>window.markmap={autoLoader:{manual:true}};</script>
-<script src="https://cdn.jsdelivr.net/npm/markmap-autoloader@0.18.12"></script>
+<script src="lib/d3-7.9.0.min.js"></script>
+<script src="lib/markmap-lib-0.18.12.js"></script>
+<script src="lib/markmap-view-0.18.12.js"></script>
 <script>
 {
   const el=document.getElementById('mm');
   const content=el.querySelector('script').textContent.trim();
   let mm=null;
-  window.markmap.autoLoader.ready.then(()=>{
+  try{
     const {Transformer,Markmap,deriveOptions}=window.markmap;
     const {root,frontmatter}=new Transformer().transform(content);
     el.innerHTML='<svg></svg>';
     mm=Markmap.create(el.firstChild,deriveOptions(frontmatter&&frontmatter.markmap),root);
-  }).catch(()=>{el.textContent='心智圖載入失敗，請重新整理頁面。'});
+  }catch(e){el.textContent='心智圖載入失敗，請重新整理頁面。'}
   const setLevel=(lv)=>{if(!mm)return;
     const walk=(n,d)=>{n.payload={...(n.payload||{}),fold:d>=lv?1:0};(n.children||[]).forEach(c=>walk(c,d+1))};
     walk(mm.state.data,0);mm.renderData().then(()=>mm.fit())};
